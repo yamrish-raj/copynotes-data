@@ -1,0 +1,7 @@
+/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=60
+
+/catalog.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: no-cache, max-age=0
