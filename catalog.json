@@ -1,6 +1,24 @@
 {
-    "version": 1,
-    "updatedAt": "2027-01-01T13:50:00Z",
-    "subjects": [],
-    "lectures": []
+  "version": 1,
+  "updatedAt": "2027-01-01T16:45:00Z",
+  "subjects": [
+    {
+      "id": "biology",
+      "name": "Biology",
+      "color": "#15803d",
+      "tags": ["Introduction"],
+      "createdAt": 1798821900000
+    }
+  ],
+  "lectures": [
+    {
+      "id": "biology-lec-01",
+      "subjectId": "biology",
+      "title": "Lecture 1 - Introduction",
+      "tag": "Introduction",
+      "url": "notes/biology/lec-01.html",
+      "updatedAt": 1798821900000,
+      "createdAt": 1798821900000
+    }
+  ]
 }
