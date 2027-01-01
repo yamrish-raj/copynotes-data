@@ -1,1 +1,710 @@
-<!-- init -->
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>जीव विज्ञान (Biology) — कक्षा 01: परिचय, शाखाएँ, कोशिकीय संगठन एवं विषाणु</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-style: normal !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+      color: #103b7e;
+      font-family: 'Noto Sans Devanagari', system-ui, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .notebook-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: #f3f5f8;
+      gap: 16px;
+      padding: 16px 0;
+    }
+
+    /* सादा सफेद A4 कॉपी पेज */
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 9mm 5mm 8mm 8mm;
+      background-color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .copy-sheet {
+      min-height: 280mm;
+      border-left: 1.2px solid #dfb7bd;
+      padding-left: 4.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .page-content {
+      flex: 1;
+    }
+
+    .page-num {
+      text-align: right;
+      font-size: 11.5px;
+      color: #7c94b8;
+      padding-top: 4px;
+    }
+
+    /* मुख्य शीर्षक (केवल पेज 1 पर) */
+    .copy-header {
+      padding-bottom: 5px;
+      margin-bottom: 10px;
+      border-bottom: 1.2px solid #9ab0cf;
+    }
+
+    .copy-header h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #103b7e;
+    }
+
+    /* अनुभाग शीर्षक */
+    .topic-heading {
+      margin: 12px 0 6px 0;
+      font-size: 17.2px;
+      font-weight: 700;
+      color: #103b7e;
+      display: inline-block;
+      border-bottom: 1.4px solid #103b7e;
+    }
+
+    /* कॉपी बुलेट्स (→ और ↳) */
+    .note-line {
+      margin: 0 0 6px 0;
+      padding-left: 22px;
+      position: relative;
+      text-align: left;
+    }
+
+    .note-line::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-weight: 600;
+      color: #103b7e;
+    }
+
+    .sub-line {
+      margin: 0 0 6px 0;
+      padding-left: 42px;
+      position: relative;
+      text-align: left;
+    }
+
+    .sub-line::before {
+      content: "↳";
+      position: absolute;
+      left: 22px;
+      top: 0;
+      font-weight: 600;
+      color: #103b7e;
+    }
+
+    strong {
+      font-weight: 600;
+      color: #0b2d63;
+    }
+
+    /* पेन-ओवल व पेन-अंडरलाइन */
+    .pen-oval {
+      display: inline;
+      padding: 0 7px;
+      border: 1.2px solid #103b7e;
+      border-radius: 14px;
+      font-weight: 600;
+    }
+
+    .pen-under {
+      border-bottom: 1.2px solid #103b7e;
+      font-weight: 600;
+    }
+
+    /* हाथ से बनी सादी तालिका */
+    .pen-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 15px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .pen-table th, .pen-table td {
+      border: 1.1px solid #8ea6cb;
+      padding: 6px 9px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .pen-table th {
+      font-weight: 700;
+      color: #0b2d63;
+      border-bottom: 1.5px solid #103b7e;
+    }
+
+    /* कम इंक वाला वेक्टर फ्लोचार्ट */
+    .sketch-wrap {
+      margin: 10px 0 8px 0;
+      text-align: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    @media screen and (max-width: 820px) {
+      .notebook-wrap {
+        background-color: #ffffff;
+        padding: 0;
+        gap: 0;
+      }
+      .a4-page {
+        width: 100%;
+        min-height: auto;
+        padding: 14px 12px 18px 14px;
+        box-shadow: none;
+        border-bottom: 1px dashed #cbd6e6;
+      }
+      .copy-sheet {
+        min-height: auto;
+        padding-left: 10px;
+      }
+    }
+
+    @media print {
+      html, body {
+        background-color: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .notebook-wrap {
+        display: block;
+        background-color: #ffffff !important;
+        padding: 0 !important;
+        gap: 0 !important;
+      }
+
+      .a4-page {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0 !important;
+        box-shadow: none !important;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .a4-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="notebook-wrap">
+<!-- ==================== पृष्ठ 1 ==================== -->
+<div class="a4-page">
+  <div class="copy-sheet">
+    <div class="page-content">
+      <div class="copy-header">
+        <h1>जीव विज्ञान (Biology) — कक्षा 01: परिचय, प्रमुख शाखाएँ, कोशिकीय संगठन एवं विषाणु</h1>
+      </div>
+
+      <div class="topic-heading" style="margin-top: 2px;">1. परीक्षा पैटर्न एवं सामान्य विज्ञान रणनीति (RRB Group D Express Batch)</div>
+      <p class="note-line">यह <strong>RRB Group D</strong> विशेष बैच (Careerwill App; विज्ञान — काजल सिहाग मैम) की प्रथम कक्षा है, जिसमें सामान्य विज्ञान के अंतर्गत <strong>जीव विज्ञान (Biology)</strong>, <strong>रसायन विज्ञान (Chemistry)</strong> एवं <strong>भौतिक विज्ञान (Physics)</strong> पढ़ाए जाते हैं; जीव व रसायन विज्ञान काजल मैम तथा भौतिक विज्ञान अंकुर सर पढ़ाएंगे।</p>
+      <p class="note-line">परीक्षा में सामान्य विज्ञान से कुल <span class="pen-oval">25 प्रश्न (25 अंक)</span> पूछे जाते हैं, जिनमें उपर्युक्त तीनों मुख्य विषयों के साथ <span class="pen-under">1 से 2 प्रश्न पर्यावरण विज्ञान एवं पारिस्थितिकी तंत्र (Environmental Science &amp; Ecology)</span> से भी शामिल रहते हैं, जिन्हें बैच में अलग से पूरा कराया जाएगा।</p>
+      <p class="note-line">पिछले वर्षों के प्रश्न-पत्रों के अनुसार 25 में से कम-से-कम <span class="pen-oval">8 से 10 प्रश्न</span> सीधे जीव विज्ञान से आते हैं; कुछ शिफ्टों में यह संख्या <strong>12 से 13</strong> तक पहुँच जाती है, जबकि रसायन विज्ञान से 4–5+ एवं भौतिक विज्ञान से 8–10 प्रश्न पूछे जाते हैं।</p>
+      <p class="note-line">इस बार भर्ती में <strong>ITI</strong> की अनिवार्यता हटाकर न्यूनतम योग्यता <span class="pen-under">10वीं पास (10th Level)</span> रखी गई है (आवेदन तिथि 1 मार्च; संभावित फॉर्म <strong>1 करोड़ से अधिक</strong>), अतः एक भी प्रश्न गलत होने या कोई अध्याय छोड़ने पर अभ्यर्थी लाखों की भीड़ में पीछे हो सकता है।</p>
+      <p class="note-line">यद्यपि स्तर 10वीं पास है, तथापि परीक्षा में <span class="pen-under">कथन-आधारित (Statement-based) एवं चित्र-आधारित (Diagram-based)</span> जटिल प्रश्न पूछे जाते हैं; इसलिए लक्ष्य 20–22 नहीं बल्कि <strong>25 में से 25</strong> (और जीव विज्ञान में <strong>10/10</strong>) सुनिश्चित करना होना चाहिए।</p>
+      <p class="note-line">यह पाठ्यक्रम केवल ग्रुप D ही नहीं बल्कि <strong>NTPC, ALP, BPSC, NDA/CDS, SSC CGL, CHSL, SSC GD</strong> एवं सभी <strong>राज्य स्तरीय परीक्षाओं</strong> के लिए समान रूप से उपयोगी है; यहाँ <strong>बिल्कुल शून्य (Zero to Hero)</strong> स्तर से द्विभाषी (हिंदी/अंग्रेज़ी) नोट्स व PYQ सहित तैयारी कराई जाएगी।</p>
+
+      <div class="sketch-wrap">
+        <svg viewBox="0 0 680 124" width="100%" style="max-width:680px;height:auto;">
+          <!-- Bios + Logos = Biology -->
+          <rect x="20" y="14" width="140" height="40" rx="10" fill="none" stroke="#103b7e" stroke-width="1.4"/>
+          <text x="90" y="39" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="13.5" font-weight="700" fill="#103b7e">Bios (बायोस)</text>
+
+          <text x="184" y="40" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="18" font-weight="700" fill="#103b7e">+</text>
+
+          <rect x="208" y="14" width="148" height="40" rx="10" fill="none" stroke="#103b7e" stroke-width="1.4"/>
+          <text x="282" y="39" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="13.5" font-weight="700" fill="#103b7e">Logos (लोगोस)</text>
+
+          <text x="380" y="40" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="18" font-weight="700" fill="#103b7e">=</text>
+
+          <rect x="404" y="14" width="256" height="40" rx="10" fill="none" stroke="#103b7e" stroke-width="1.6"/>
+          <text x="532" y="39" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="13.5" font-weight="700" fill="#103b7e">Biology (जीव विज्ञान)</text>
+
+          <!-- Curved vertical arrows -->
+          <path d="M90,54 Q88,65 90,72" fill="none" stroke="#103b7e" stroke-width="1.3"/>
+          <polygon points="86,69 94,69 90,76" fill="#103b7e"/>
+
+          <path d="M282,54 Q284,65 282,72" fill="none" stroke="#103b7e" stroke-width="1.3"/>
+          <polygon points="278,69 286,69 282,76" fill="#103b7e"/>
+
+          <path d="M532,54 Q530,65 532,72" fill="none" stroke="#103b7e" stroke-width="1.3"/>
+          <polygon points="528,69 536,69 532,76" fill="#103b7e"/>
+
+          <!-- Lower meaning boxes -->
+          <rect x="20" y="76" width="140" height="36" rx="8" fill="none" stroke="#8ea6cb" stroke-width="1.2"/>
+          <text x="90" y="99" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="12" fill="#103b7e">Living / Life (जीव/जीवन)</text>
+
+          <rect x="208" y="76" width="148" height="36" rx="8" fill="none" stroke="#8ea6cb" stroke-width="1.2"/>
+          <text x="282" y="99" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="12" fill="#103b7e">To study (अध्ययन करना)</text>
+
+          <rect x="404" y="76" width="256" height="36" rx="8" fill="none" stroke="#8ea6cb" stroke-width="1.2"/>
+          <text x="532" y="99" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="12" fill="#103b7e">सजीव वस्तुओं एवं उनके जीवन का अध्ययन</text>
+        </svg>
+      </div>
+
+      <div class="topic-heading">2. जीव विज्ञान (Biology) का शाब्दिक अर्थ एवं विषय-विभाजन</div>
+      <p class="note-line"><strong>Biology</strong> शब्द दो शब्दों <strong>Bios (जीव/जीवन)</strong> एवं <strong>Logos (अध्ययन करना)</strong> से मिलकर बना है, जिसका अर्थ सजीवों व उनके जीवन के संचालन का अध्ययन है (शिक्षक द्वारा लैटिन कहा गया; मानक परीक्षा संदर्भ में यह <span class="pen-oval">यूनानी/Greek</span> मूल के शब्द <em>βίος</em> व <em>λόγος</em> हैं)।</p>
+      <p class="note-line">संपूर्ण ब्रह्मांड दो प्रकार की वस्तुओं से बना है: <strong>सजीव (Living)</strong> और <strong>निर्जीव (Non-living)</strong>। उदाहरण के लिए, कक्षा में शिक्षक व विद्यार्थी सजीव हैं, जबकि मार्कर, डिजिटल बोर्ड, कैमरा, टीवी एवं स्पीकर निर्जीव वस्तुएँ (Non-living Things) कहलाती हैं।</p>
+      <p class="note-line">विज्ञान की तीनों मुख्य शाखाओं में <span class="pen-under">जीव विज्ञान के अंतर्गत सजीवों का अध्ययन</span> किया जाता है, जबकि <strong>रसायन विज्ञान एवं भौतिक विज्ञान</strong> के अंतर्गत मुख्यतः निर्जीव वस्तुओं तथा परमाणु (Atom) से निर्मित द्रव्य व ऊर्जा के नियमों का अध्ययन होता है।</p>
+
+      <div class="topic-heading">3. परिचय कक्षा की उपयोगिता एवं शब्दावली का महत्व</div>
+      <p class="note-line">सीधे कोई बड़ा तंत्र (जैसे पाचन या श्वसन तंत्र) शुरू करने से पहले <strong>कोशिका (Cell), ऊतक (Tissue), पाचन (Digestion)</strong> एवं <strong>श्वसन (Respiration)</strong> जैसी मूलभूत शब्दावली को समझना आवश्यक है, ताकि आगे के अध्यायों की अवधारणात्मक स्पष्टता बनी रहे।</p>
+      <p class="note-line">इस संपूर्ण ब्रह्मांड के सभी सजीवों (जंतु, वनस्पति एवं सूक्ष्मजीव) और उनकी पीढ़ी-दर-पीढ़ी वंशागति का व्यवस्थित अध्ययन करने हेतु जीव विज्ञान को मुख्यतः <strong>चार प्रमुख शाखाओं</strong> (Zoology, Botany, Microbiology एवं Genetics) में विभाजित करके पढ़ा जाता है।</p>
+    </div>
+    <div class="page-num">पृष्ठ 1</div>
+  </div>
+</div>
+
+<!-- ==================== पृष्ठ 2 ==================== -->
+<div class="a4-page">
+  <div class="copy-sheet">
+    <div class="page-content">
+      <div class="topic-heading" style="margin-top: 2px;">4. जीव विज्ञान की प्रथम शाखा: जंतु विज्ञान (Zoology)</div>
+      <p class="note-line"><strong>Zoology</strong> शब्द दो भागों <strong>Zoo (Animals / जंतु)</strong> एवं <strong>Logy (To study / अध्ययन करना)</strong> से बना है; इसके अंतर्गत सभी प्रकार के जंतुओं, उनके लक्षणों (Characteristics), उत्तरजीविता, शारीरिक संरचना एवं विभिन्न अंगों के कार्यों का अध्ययन किया जाता है।</p>
+      <p class="note-line">चूंकि मानव, खरगोश, चमगादड़, गाय, भैंस, घोड़ा, बकरी, कुत्ता, बिल्ली, बंदर, चीता, हाथी, शेर एवं बाघ सभी सजीव (Living) हैं, अतः जीव विज्ञान के नियम के अनुसार इन सभी की शारीरिक कार्यप्रणाली का अध्ययन जंतु विज्ञान शाखा के अंतर्गत किया जाता है।</p>
+      <p class="note-line">जंतु विज्ञान एवं जीव विज्ञान — दोनों के जनक <span class="pen-oval">अरस्तु (Aristotle)</span> माने जाते हैं। इन्होंने <span class="pen-under">550 से भी अधिक जानवरों</span> के शारीरिक व जैविक लक्षणों पर गहन शोध किया, क्योंकि दिखने में सभी जंतु एक समान होने पर भी उनके आंतरिक कार्य भिन्न होते हैं।</p>
+      <p class="note-line">अरस्तु ने अपने समस्त शोध निष्कर्षों को अपनी प्रसिद्ध पुस्तक <span class="pen-under">हिस्टोरिया एनीमेलियम (Historia Animalium)</span> में संकलित किया; परीक्षा में अंग्रेज़ी व हिंदी दोनों माध्यम के विद्यार्थियों को इस पुस्तक का मूल नाम याद रखना अत्यंत आवश्यक है।</p>
+
+      <div class="topic-heading">5. द्वितीय शाखा: वनस्पति विज्ञान (Botany)</div>
+      <p class="note-line">हमारे चारों ओर उपस्थित समस्त <strong>वनस्पति एवं पेड़-पौधे (Plants)</strong> भी सजीव होते हैं; अतः जीव विज्ञान की वह शाखा जिसके अंतर्गत पेड़-पौधों के जीवन, संरचना व जैविक प्रक्रियाओं का अध्ययन किया जाता है, <strong>वनस्पति विज्ञान (Botany)</strong> कहलाती है।</p>
+      <p class="note-line">इस शाखा में पौधों द्वारा भोजन निर्माण (<strong>प्रकाश संश्लेषण / Photosynthesis</strong>), पौधों की वृद्धि, पादप हार्मोन, पादप रोग (Plant Diseases), <strong>जाइलम व फ्लोएम (Xylem &amp; Phloem)</strong> तथा भोजन संग्रह (जैसे आलू तना है या जड़, गाजर जड़ है या तना) का अध्ययन होता है।</p>
+      <p class="note-line">वनस्पति विज्ञान के जनक <span class="pen-oval">थियोफ्रेस्टस (Theophrastus)</span> हैं। इन्होंने <strong>500 से 550 से अधिक</strong> विभिन्न पौधों के लक्षणों का अध्ययन किया — जैसे कुछ पौधों में फूल नहीं होते, कुछ में फूल पर फल नहीं, कुछ में दोनों तथा कुछ जलीय व कुछ स्थलीय होते हैं।</p>
+      <p class="note-line">थियोफ्रेस्टस ने इन 500–550+ पौधों के तुलनात्मक लक्षणों एवं अपने अनुसंधान को अपनी ऐतिहासिक पुस्तक <span class="pen-under">हिस्टोरिया प्लांटेरम (Historia Plantarum)</span> में लिपिबद्ध किया, जो वनस्पति वर्गीकरण की आधारशिला मानी जाती है।</p>
+
+      <div class="topic-heading">6. तृतीय शाखा: सूक्ष्म जीव विज्ञान (Microbiology)</div>
+      <p class="note-line"><strong>Micro</strong> का अर्थ होता है अत्यंत सूक्ष्म (Tiny)। जीव विज्ञान की वह शाखा जिसमें ऐसे सूक्ष्मजीवों (Microbes) का अध्ययन किया जाता है जिन्हें हम <span class="pen-under">नग्न आँखों (Naked Eyes) से नहीं देख सकते</span>, उसे <strong>सूक्ष्म जीव विज्ञान (Microbiology)</strong> कहते हैं।</p>
+      <p class="note-line">जीवाणु (Bacteria) हमारे हाथों, कपड़ों व कमरे में हजारों की संख्या में मौजूद हो सकते हैं, किंतु इन्हें देखने हेतु <span class="pen-oval">इलेक्ट्रॉन माइक्रोस्कोप</span> (उच्च क्षमता सूक्ष्मदर्शी) आवश्यक है; चूंकि जीवाणु सजीव हैं, अतः उनका अध्ययन जीव विज्ञान की इसी शाखा में होता है।</p>
+      <p class="note-line">सूक्ष्म जीव विज्ञान के जनक एवं <strong>जीवाणु (Bacteria) के खोजकर्ता</strong> <span class="pen-oval">एंटोनी वॉन ल्यूवेनहॉक (A.V. Leeuwenhoek)</span> हैं, जबकि आधुनिक सूक्ष्म जीव विज्ञान के जनक (Father of Modern Microbiology) <strong>लुई पाश्चर (Louis Pasteur)</strong> को कहा जाता है।</p>
+
+      <div class="topic-heading">7. चतुर्थ शाखा: आनुवंशिकी विज्ञान (Genetics)</div>
+      <p class="note-line">जीव विज्ञान की वह शाखा जिसमें <strong>आनुवंशिकता (Heredity), भिन्नता (Variation)</strong> तथा एक पीढ़ी से दूसरी पीढ़ी में संचारित होने वाले आनुवंशिक लक्षणों (जैसे लंबाई, आँखों का रंग, कम उम्र में बाल झड़ना) का अध्ययन किया जाता है, <strong>आनुवंशिकी (Genetics)</strong> कहलाती है।</p>
+      <p class="note-line">इसमें <strong>जीन (Gene), DNA</strong> एवं इन लक्षणों के स्थानांतरण में गड़बड़ी से उत्पन्न <strong>आनुवंशिक विकारों (Genetic Disorders)</strong> का अध्ययन होता है; पिछली ग्रुप D परीक्षा में पूछा गया <span class="pen-under">वर्णांधता (Color Blindness)</span> भी इसी प्रकार का एक प्रमुख आनुवंशिक रोग है।</p>
+      <p class="sub-line">आनुवंशिकी विज्ञान के जनक <span class="pen-oval">ग्रेगर जॉन मेंडल (Gregor Johann Mendel)</span> हैं; इन्होंने <strong>मटर के पौधे (Pea Plant)</strong> पर संकरण प्रयोग (<strong>TT × tt → Tt</strong>) करके वंशागति के मौलिक सिद्धांत विश्व के समक्ष प्रस्तुत किए।</p>
+    </div>
+    <div class="page-num">पृष्ठ 2</div>
+  </div>
+</div>
+
+<!-- ==================== पृष्ठ 3 ==================== -->
+<div class="a4-page">
+  <div class="copy-sheet">
+    <div class="page-content">
+      <div class="topic-heading" style="margin-top: 2px;">8. जीव विज्ञान की प्रमुख शाखाओं का संरचनात्मक फ्लोचार्ट</div>
+      <div class="sketch-wrap">
+        <svg viewBox="0 0 680 124" width="100%" style="max-width:680px;height:auto;">
+          <!-- Root Node -->
+          <rect x="235" y="6" width="210" height="32" rx="10" fill="none" stroke="#103b7e" stroke-width="1.6"/>
+          <text x="340" y="27" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="13.5" font-weight="700" fill="#103b7e">जीव विज्ञान (Biology)</text>
+
+          <!-- Curved Branches -->
+          <path d="M270,38 Q160,50 86,62" fill="none" stroke="#103b7e" stroke-width="1.3"/>
+          <polygon points="82,59 90,59 86,66" fill="#103b7e"/>
+
+          <path d="M312,38 Q272,50 255,62" fill="none" stroke="#103b7e" stroke-width="1.3"/>
+          <polygon points="251,59 259,59 255,66" fill="#103b7e"/>
+
+          <path d="M368,38 Q408,50 425,62" fill="none" stroke="#103b7e" stroke-width="1.3"/>
+          <polygon points="421,59 429,59 425,66" fill="#103b7e"/>
+
+          <path d="M410,38 Q520,50 594,62" fill="none" stroke="#103b7e" stroke-width="1.3"/>
+          <polygon points="590,59 598,59 594,66" fill="#103b7e"/>
+
+          <!-- 4 Branch Boxes -->
+          <rect x="14" y="66" width="144" height="48" rx="9" fill="none" stroke="#103b7e" stroke-width="1.3"/>
+          <text x="86" y="86" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="12" font-weight="700" fill="#103b7e">1. जंतु विज्ञान</text>
+          <text x="86" y="104" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="11" fill="#103b7e">जनक: अरस्तु</text>
+
+          <rect x="180" y="66" width="150" height="48" rx="9" fill="none" stroke="#103b7e" stroke-width="1.3"/>
+          <text x="255" y="86" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="12" font-weight="700" fill="#103b7e">2. वनस्पति विज्ञान</text>
+          <text x="255" y="104" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="11" fill="#103b7e">जनक: थियोफ्रेस्टस</text>
+
+          <rect x="350" y="66" width="150" height="48" rx="9" fill="none" stroke="#103b7e" stroke-width="1.3"/>
+          <text x="425" y="86" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="12" font-weight="700" fill="#103b7e">3. सूक्ष्म जीव विज्ञान</text>
+          <text x="425" y="104" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="11" fill="#103b7e">जनक: ल्यूवेनहॉक</text>
+
+          <rect x="520" y="66" width="146" height="48" rx="9" fill="none" stroke="#103b7e" stroke-width="1.3"/>
+          <text x="593" y="86" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="12" font-weight="700" fill="#103b7e">4. आनुवंशिकी</text>
+          <text x="593" y="104" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="11" fill="#103b7e">जनक: ग्रेगर मेंडल</text>
+        </svg>
+      </div>
+
+      <div class="topic-heading">9. प्रमुख शाखाएँ, जनक, ग्रंथ एवं परीक्षा तथ्य (तुलनात्मक सारणी)</div>
+      <table class="pen-table">
+        <thead>
+          <tr>
+            <th style="width:19%;">शाखा (Branch)</th>
+            <th style="width:20%;">अध्ययन विषय</th>
+            <th style="width:21%;">जनक (Father)</th>
+            <th style="width:21%;">प्रमुख ग्रंथ / प्रयोग</th>
+            <th style="width:19%;">विशेष परीक्षा तथ्य</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>जंतु विज्ञान</strong><br>(Zoology)</td>
+            <td>समस्त जंतुओं के लक्षण व अंग कार्य</td>
+            <td>अरस्तु<br>(Aristotle)</td>
+            <td><em>Historia Animalium</em></td>
+            <td>550+ जंतुओं पर शोध; जीव विज्ञान के भी जनक</td>
+          </tr>
+          <tr>
+            <td><strong>वनस्पति विज्ञान</strong><br>(Botany)</td>
+            <td>पेड़-पौधे, पादप रोग व कार्यिकी</td>
+            <td>थियोफ्रेस्टस<br>(Theophrastus)</td>
+            <td><em>Historia Plantarum</em></td>
+            <td>500–550+ पौधों पर तुलनात्मक अध्ययन</td>
+          </tr>
+          <tr>
+            <td><strong>सूक्ष्म जीव विज्ञान</strong><br>(Microbiology)</td>
+            <td>सूक्ष्मजीव (जीवाणु, विषाणु आदि)</td>
+            <td>ए.वी. ल्यूवेनहॉक<br>(Leeuwenhoek)</td>
+            <td>इलेक्ट्रॉन सूक्ष्मदर्शी से दृश्य जीवाणु खोज</td>
+            <td>आधुनिक जनक: लुई पाश्चर</td>
+          </tr>
+          <tr>
+            <td><strong>आनुवंशिकी</strong><br>(Genetics)</td>
+            <td>आनुवंशिकता, भिन्नता, जीन व विकार</td>
+            <td>ग्रेगर जॉन मेंडल<br>(Gregor Mendel)</td>
+            <td>मटर के पौधे पर संकरण प्रयोग (TT × tt)</td>
+            <td>वर्णांधता (Color Blindness) आनुवंशिक रोग</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="topic-heading">10. मेंडल द्वारा मटर के पौधे पर प्रयुक्त 7 विपरीत लक्षण (स्लाइड संदर्भ)</div>
+      <p class="note-line">बोर्ड स्लाइड में दर्शाए गए मटर के पौधे (Pea Plant) के सात जोड़ी विपरीत गुण (Traits) निम्नलिखित हैं जिनका उपयोग मेंडल ने वंशागति समझने में किया: <strong>(1) बीज का आकार:</strong> गोल या झुर्रीदार पके बीज (Round/Wrinkled), तथा <strong>(2) बीज का रंग:</strong> पीला या हरा भीतरी भाग।</p>
+      <p class="note-line"><strong>(3) फूल का रंग:</strong> बैंगनी या सफेद पंखुड़ियाँ (Purple/White petals), <strong>(4) फूल की स्थिति:</strong> कक्षीय या अग्रस्थ (Axial/Terminal), एवं <strong>(5) कच्ची फली का रंग:</strong> हरी या पीली (Green/Yellow unripe pods) भी प्रमुख लक्षण थे।</p>
+      <p class="note-line"><strong>(6) पकी फली का आकार:</strong> फूली हुई या सिकुड़ी हुई (Inflated/Pinched ripe pods), तथा <strong>(7) तने की ऊँचाई:</strong> लंबा या बौना तना (Long/Short stems; स्कूल तालिका वाला <strong>TT × tt</strong> संकरण प्रयोग इसी लक्षण पर आधारित है)।</p>
+
+      <div class="topic-heading">11. जनक एवं ग्रंथ — त्वरित परीक्षा स्मरण सूत्र (Revision Tricks)</div>
+      <p class="note-line">पुस्तक नाम में भ्रम से बचने की सरल ट्रिक: <span class="pen-under">Animal</span> से <strong>Animalium</strong> → अरस्तु (Zoology); तथा <span class="pen-under">Plant</span> से <strong>Plantarum</strong> → थियोफ्रेस्टस (Botany)। दोनों वैज्ञानिकों ने क्रमशः 550+ जंतुओं व 500–550+ पौधों का अध्ययन किया था।</p>
+      <p class="note-line">ध्यान दें कि <strong>जीव विज्ञान</strong> तथा <strong>जंतु विज्ञान</strong> — दोनों के जनक एक ही वैज्ञानिक (<strong>अरस्तु</strong>) हैं, जबकि <strong>जीवाणुओं की खोज</strong> व <strong>सूक्ष्म जीव विज्ञान की स्थापना</strong> का श्रेय <strong>एंटोनी वॉन ल्यूवेनहॉक</strong> को दिया जाता है।</p>
+      <p class="note-line">अन्य शाखाओं से स्पष्ट अंतर रखें: <strong>ऊतक विज्ञान (Histology)</strong> = ऊतकों का अध्ययन; <strong>कोशिका विज्ञान (Cytology)</strong> = कोशिका का अध्ययन; <strong>विकास (Evolution)</strong> = जीवों का क्रमिक विकास; एवं <strong>आनुवंशिकी (Genetics)</strong> = आनुवंशिकता व भिन्नता का अध्ययन।</p>
+    </div>
+    <div class="page-num">पृष्ठ 3</div>
+  </div>
+</div>
+
+<!-- ==================== पृष्ठ 4 ==================== -->
+<div class="a4-page">
+  <div class="copy-sheet">
+    <div class="page-content">
+      <div class="topic-heading" style="margin-top: 2px;">12. सजीव (Living) का मूलभूत लक्षण एवं कोशिकीय संगठन (NCERT)</div>
+      <p class="note-line"><strong>NCERT</strong> के अनुसार किसी भी वस्तु को सजीव (Living) घोषित करने वाला सबसे पहला व अनिवार्य लक्षण <span class="pen-oval">कोशिकीय संगठन (Cellular Organization)</span> है — अर्थात् उसका शरीर कोशिका या कोशिकाओं एवं उनके उत्पादों से मिलकर बना होना चाहिए।</p>
+      <p class="note-line">शरीर (Body) तो एक निर्जीव मार्कर या बोर्ड का भी होता है, किंतु वे <strong>परमाणु (Atom)</strong> से बने हैं (भौतिकी/रसायन विषय); जबकि समस्त सजीवों — जंतु, पादप एवं जीवाणु — का शरीर <span class="pen-under">कोशिका (Cell)</span> से निर्मित होता है, जिसे जीव विज्ञान में पढ़ते हैं।</p>
+      <p class="note-line"><strong>कोशिका (Cell) की परिभाषा:</strong> किसी भी सजीव शरीर की वह <span class="pen-under">सबसे छोटी आधारभूत, संरचनात्मक एवं मूल इकाई (Basic Unit of any Living Body)</span> जिससे संपूर्ण सजीव शरीर का निर्माण होता है, कोशिका कहलाती है।</p>
+
+      <div class="topic-heading">13. कोशिकीय संगठन के स्तर (Levels of Cellular Organization)</div>
+      <div class="sketch-wrap">
+        <svg viewBox="0 0 680 124" width="100%" style="max-width:680px;height:auto;">
+          <!-- 5 Boxes -->
+          <rect x="10" y="18" width="106" height="46" rx="10" fill="none" stroke="#103b7e" stroke-width="1.4"/>
+          <text x="63" y="38" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="12" font-weight="700" fill="#103b7e">कोशिका</text>
+          <text x="63" y="54" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="10.8" fill="#103b7e">(Cell)</text>
+
+          <path d="M116,41 Q130,36 141,41" fill="none" stroke="#103b7e" stroke-width="1.3"/>
+          <polygon points="138,37 138,45 145,41" fill="#103b7e"/>
+
+          <rect x="145" y="18" width="106" height="46" rx="10" fill="none" stroke="#103b7e" stroke-width="1.4"/>
+          <text x="198" y="38" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="12" font-weight="700" fill="#103b7e">ऊतक</text>
+          <text x="198" y="54" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="10.8" fill="#103b7e">(Tissue)</text>
+
+          <path d="M251,41 Q265,36 276,41" fill="none" stroke="#103b7e" stroke-width="1.3"/>
+          <polygon points="273,37 273,45 280,41" fill="#103b7e"/>
+
+          <rect x="280" y="18" width="106" height="46" rx="10" fill="none" stroke="#103b7e" stroke-width="1.4"/>
+          <text x="333" y="38" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="12" font-weight="700" fill="#103b7e">अंग</text>
+          <text x="333" y="54" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="10.8" fill="#103b7e">(Organ)</text>
+
+          <path d="M386,41 Q400,36 411,41" fill="none" stroke="#103b7e" stroke-width="1.3"/>
+          <polygon points="408,37 408,45 415,41" fill="#103b7e"/>
+
+          <rect x="415" y="18" width="116" height="46" rx="10" fill="none" stroke="#103b7e" stroke-width="1.4"/>
+          <text x="473" y="38" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="12" font-weight="700" fill="#103b7e">अंग तंत्र</text>
+          <text x="473" y="54" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="10.5" fill="#103b7e">(Organ System)</text>
+
+          <path d="M531,41 Q545,36 556,41" fill="none" stroke="#103b7e" stroke-width="1.3"/>
+          <polygon points="553,37 553,45 560,41" fill="#103b7e"/>
+
+          <rect x="560" y="18" width="110" height="46" rx="10" fill="none" stroke="#103b7e" stroke-width="1.6"/>
+          <text x="615" y="38" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="12" font-weight="700" fill="#103b7e">सजीव शरीर</text>
+          <text x="615" y="54" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="10.5" fill="#103b7e">(Organism)</text>
+
+          <!-- House Analogy Row -->
+          <line x1="15" y1="78" x2="665" y2="78" stroke="#9ab0cf" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="63" y="100" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="11.2" fill="#103b7e">तुलना: ईंट (Brick)</text>
+          <text x="198" y="100" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="11.2" fill="#103b7e">दीवार (Wall)</text>
+          <text x="333" y="100" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="11.2" fill="#103b7e">कमरा / रसोई</text>
+          <text x="473" y="100" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="11.2" fill="#103b7e">कमरों का समूह</text>
+          <text x="615" y="100" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="11.2" font-weight="600" fill="#103b7e">संपूर्ण घर (House)</text>
+        </svg>
+      </div>
+
+      <div class="topic-heading">14. कोशिका विभाजन, ऊतक, अंग एवं अंग तंत्र की व्याख्या</div>
+      <p class="note-line"><strong>मकान की तुलना:</strong> जिस प्रकार अनेक ईंटों को जोड़कर दीवार, दीवारों से अलग-अलग कमरे (बेडरूम, रसोई आदि) और कई कमरों से एक घर बनता है; ठीक उसी प्रकार कोशिकाओं से क्रमिक रूप से संपूर्ण सजीव शरीर विकसित होता है।</p>
+      <p class="note-line"><strong>कोशिका विभाजन (Cell Division):</strong> वह जैविक प्रक्रिया जिसके द्वारा एक एकल कोशिका स्वयं को विभाजित कर अनेक नई कोशिकाएँ (<strong>1 → 2 → 4 → 8 → हजारों/करोड़ों</strong>) बना देती है, कोशिका विभाजन कहलाती है।</p>
+      <p class="note-line"><strong>ऊतक (Tissue — BPSC PYQ):</strong> जब समान संरचना (Structure) एवं समान कार्य (Function) वाली बहुत सारी कोशिकाएँ आपस में जुड़कर एक समूह या परत (Layer) बनाती हैं, तो उसे ऊतक कहते हैं (अध्ययन: पादप ऊतक व जंतु ऊतक)।</p>
+      <p class="note-line"><strong>अंग (Organ):</strong> एक जैसी संरचना एवं कार्य करने वाले ऊतक संगठित होकर अंग का निर्माण करते हैं; मानव शरीर के प्रमुख अंगों में <strong>हृदय (Heart), दो फेफड़े (Lungs), दो वृक्क (Kidneys), यकृत (Liver), मस्तिष्क (Brain)</strong>, आँख, नाक, कान, हाथ व पाँव शामिल हैं।</p>
+      <p class="note-line"><strong>अंग तंत्र (Organ System):</strong> समान प्रमुख कार्य में संलग्न कई अंग आपस में जुड़कर एक तंत्र बनाते हैं — जैसे <strong>पाचन तंत्र (Digestive), परिसंचरण तंत्र (Circulatory), पेशीय तंत्र (Muscular), श्वसन तंत्र (Respiratory), कंकाल तंत्र (Skeletal)</strong> एवं <strong>अंतःस्रावी तंत्र (Endocrine)</strong>।</p>
+
+      <div class="topic-heading">15. युग्मनज (Zygote): सजीव शरीर की प्रथम कोशिका (Group D PYQ)</div>
+      <p class="note-line">मानव एवं अन्य बहुकोशिकीय जंतुओं के शरीर की उत्पत्ति जिस सबसे पहली कोशिका से होती है, उसे <span class="pen-oval">युग्मनज (Zygote)</span> कहते हैं; आप, मैं और सभी मनुष्य अपने जीवन की शुरुआत इसी एक प्रथम कोशिका से करते हैं।</p>
+      <p class="note-line">पिछली <strong>RRB Group D</strong> परीक्षा का सीधा प्रश्न: <em>युग्मनज कैसी कोशिका है?</em> सही उत्तर — युग्मनज एक <span class="pen-under">एककोशिकीय (Single-cellular / Unicellular)</span> संरचना है, अर्थात् इसमें केवल <strong>एक ही कोशिका</strong> पाई जाती है।</p>
+      <p class="note-line">यही एककोशिकीय युग्मनज बार-बार <strong>कोशिका विभाजन</strong> कर (1 → 2 → 4 → 8 → अनेकों) पहले कोशिकाओं का समूह अर्थात् <strong>ऊतक</strong>, फिर <strong>अंग</strong>, फिर <strong>अंग तंत्र</strong> एवं अंततः एक संपूर्ण बहुकोशिकीय <strong>सजीव शरीर</strong> बनाता है।</p>
+      <p class="sub-line">निष्कर्ष: <em>जंतु (Zoology), पेड़-पौधे (Botany) एवं जीवाणु (Microbiology)</em> — ये तीनों समूह कोशिकीय संगठन से निर्मित होने के कारण निश्चित रूप से <strong>सजीव (Living)</strong> हैं और जीव विज्ञान के अंतर्गत पढ़े जाते हैं।</p>
+    </div>
+    <div class="page-num">पृष्ठ 4</div>
+  </div>
+</div>
+
+<!-- ==================== पृष्ठ 5 ==================== -->
+<div class="a4-page">
+  <div class="copy-sheet">
+    <div class="page-content">
+      <div class="topic-heading" style="margin-top: 2px;">16. सजीव (Living) एवं निर्जीव (Non-living) में तुलनात्मक अंतर</div>
+      <table class="pen-table">
+        <thead>
+          <tr>
+            <th style="width:24%;">तुलना का आधार</th>
+            <th style="width:38%;">सजीव (Living Things)</th>
+            <th style="width:38%;">निर्जीव (Non-living Things)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>मूलभूत इकाई</strong></td>
+            <td>कोशिका (Cell) से निर्मित</td>
+            <td>परमाणु (Atom) से निर्मित</td>
+          </tr>
+          <tr>
+            <td><strong>संगठन स्तर</strong></td>
+            <td>कोशिकीय संगठन (कोशिका → ऊतक → अंग → तंत्र)</td>
+            <td>कोई कोशिकीय संगठन नहीं पाया जाता</td>
+          </tr>
+          <tr>
+            <td><strong>प्रथम कोशिका (जंतु)</strong></td>
+            <td>युग्मनज (Zygote — एककोशिकीय)</td>
+            <td>अनुपस्थित (अजैविक पदार्थों से निर्माण)</td>
+          </tr>
+          <tr>
+            <td><strong>विज्ञान की शाखा</strong></td>
+            <td>जीव विज्ञान (Biology) में अध्ययन</td>
+            <td>भौतिकी एवं रसायन विज्ञान में अध्ययन</td>
+          </tr>
+          <tr>
+            <td><strong>प्रमुख उदाहरण</strong></td>
+            <td>मानव, जंतु, पेड़-पौधे, जीवाणु (Bacteria)</td>
+            <td>मार्कर, डिजिटल बोर्ड, कैमरा, टीवी, स्पीकर</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="topic-heading">17. सजीवों के 8 प्रमुख लक्षण (स्लाइड संदर्भ — अगली कक्षा में विस्तार)</div>
+      <p class="note-line">शिक्षक द्वारा बोर्ड स्लाइड पर दर्शाए गए <strong>सजीवों के 8 विशिष्ट लक्षण (8 Characteristics of Living Organisms)</strong> निम्न हैं: <strong>(1) कोशिका (Cell)</strong> — कोशिकीय संगठन; <strong>(2) पोषण (Nutrition)</strong> — ऊर्जा हेतु भोजन ग्रहण; तथा <strong>(3) गति (Movement)</strong> — स्थान या अंग संचालन।</p>
+      <p class="note-line">शेष पाँच प्रमुख लक्षण हैं: <strong>(4) उत्सर्जन (Excretion)</strong> — अपशिष्ट पदार्थों का निष्कासन; <strong>(5) श्वसन (Respiration)</strong>; <strong>(6) उद्दीपन के प्रति अनुक्रिया (Response to stimuli)</strong>; <strong>(7) वृद्धि (Growth)</strong>; एवं <strong>(8) प्रजनन (Reproduction)</strong> — इन सभी को अगली कक्षा में विस्तार से पढ़ाया जाएगा।</p>
+
+      <div class="topic-heading">18. विशेष अपवाद — विषाणु (Virus): अकोशिकीय प्रकृति एवं परिचय</div>
+      <p class="note-line">जब यह पूछा जाता है कि क्या हमारे चारों ओर पाए जाने वाले <strong>जीवाणु (Bacteria)</strong> सजीव हैं, तो उत्तर <strong>हाँ</strong> है (क्योंकि वे कोशिका से बने हैं); परंतु <span class="pen-oval">विषाणु (Virus)</span> के संबंध में स्थिति बिल्कुल भिन्न व अपवादात्मक होती है।</p>
+      <p class="note-line"><strong>कोरोना वायरस (दिसंबर 2019)</strong> से विश्व परिचित है, किंतु वैज्ञानिक दृष्टि से <strong>विषाणु पूर्णतः सजीव नहीं होता</strong>; क्योंकि सजीव होने की मूल शर्त कोशिका का पाया जाना है, जबकि विषाणु <span class="pen-under">अकोशिकीय (Acellular / बिना कोशिका वाले)</span> होते हैं।</p>
+      <p class="note-line">अतः किसी भी परीक्षा में यह पूछा जाए कि <em>क्या विषाणु में कोशिका (Cell) पाई जाती है?</em> तो स्पष्ट उत्तर होगा — <strong>नहीं (No)</strong>। विषाणु का शरीर भी निर्जीव वस्तुओं की भाँति कोशिकीय संरचना से रहित होता है, फिर भी यह गंभीर संक्रमण फैलाता है।</p>
+      <p class="note-line"><strong>अध्ययन शाखा का निर्धारण:</strong> विषाणु को कभी भी नग्न आँखों से नहीं देखा जा सकता; इसे प्रयोगशाला में <strong>इलेक्ट्रॉन माइक्रोस्कोप (Electron Microscope)</strong> से ही देखा जा सकता है, अतः इसे <strong>सूक्ष्मजीव (Microbes)</strong> वर्ग में रखकर <strong>सूक्ष्म जीव विज्ञान (Microbiology)</strong> में पढ़ा जाता है।</p>
+
+      <div class="topic-heading">19. विषाणु की रासायनिक संरचना (Chemical Composition of Virus)</div>
+      <p class="note-line">किसी भी विषाणु का अकोशिकीय शरीर मुख्यतः केवल <span class="pen-oval">दो घटकों</span> से मिलकर निर्मित होता है — <strong>(1) बाहरी सुरक्षात्मक आवरण (Outer Coat)</strong> तथा <strong>(2) भीतरी आनुवंशिक पदार्थ (Inner Genetic Material)</strong>।</p>
+      <p class="note-line"><strong>बाहरी आवरण — कैप्सिड (Capsid):</strong> विषाणु की सबसे बाहर की परत या कोट को <span class="pen-oval">कैप्सिड (Capsid)</span> कहते हैं, जो रासायनिक रूप से <strong>प्रोटीन (Protein)</strong> की बनी होती है (परीक्षा में सीधे पूछा जाता है कि विषाणु का बाहरी आवरण किसका बना होता है)।</p>
+      <p class="note-line"><strong>आंतरिक पदार्थ — न्यूक्लिक अम्ल (Nucleic Acid):</strong> कैप्सिड के भीतर विषाणु का आनुवंशिक पदार्थ उपस्थित होता है, जो <strong>न्यूक्लिक अम्ल</strong> कहलाता है; इसी घटक की शक्ति से विषाणु किसी भी जीवित शरीर के भीतर घुसकर भयानक महामारी फैलाने में सक्षम होता है।</p>
+      <p class="sub-line">विशेष: सूक्ष्म जीव विज्ञान में विषाणुओं के अंतर्गत <strong>पादप विषाणु (Plant Viruses), जंतु विषाणु (Animal Viruses)</strong>, उनकी बाहरी-आंतरिक संरचना एवं विभिन्न प्रकारों का विस्तृत अध्ययन आगे के अध्यायों में किया जाता है।</p>
+    </div>
+    <div class="page-num">पृष्ठ 5</div>
+  </div>
+</div>
+
+<!-- ==================== पृष्ठ 6 ==================== -->
+<div class="a4-page">
+  <div class="copy-sheet">
+    <div class="page-content">
+      <div class="topic-heading" style="margin-top: 2px;">20. विषाणु की संरचना एवं संक्रमण चक्र (बोर्ड आरेख)</div>
+      <div class="sketch-wrap">
+        <svg viewBox="0 0 680 144" width="100%" style="max-width:680px;height:auto;">
+          <!-- Left: Bacteriophage-like Virus Sketch (board style) -->
+          <polygon points="75,18 106,36 106,72 75,90 44,72 44,36" fill="none" stroke="#103b7e" stroke-width="1.5"/>
+          <!-- Coiled Nucleic Acid inside head -->
+          <path d="M62,40 Q75,30 84,46 Q92,62 66,64 Q56,66 78,76" fill="none" stroke="#103b7e" stroke-width="1.2"/>
+          <!-- Collar & Tail sheath & fibers -->
+          <line x1="75" y1="90" x2="75" y2="112" stroke="#103b7e" stroke-width="1.8"/>
+          <path d="M64,104 Q75,108 86,104" fill="none" stroke="#103b7e" stroke-width="1.1"/>
+          <path d="M75,112 Q58,120 48,132" fill="none" stroke="#103b7e" stroke-width="1.2"/>
+          <path d="M75,112 Q92,120 102,132" fill="none" stroke="#103b7e" stroke-width="1.2"/>
+          <path d="M75,112 Q64,124 62,135" fill="none" stroke="#103b7e" stroke-width="1.2"/>
+          <path d="M75,112 Q86,124 88,135" fill="none" stroke="#103b7e" stroke-width="1.2"/>
+
+          <!-- Labels pointing to Virus -->
+          <path d="M107,38 Q128,32 142,32" fill="none" stroke="#103b7e" stroke-width="1.2"/>
+          <text x="147" y="36" font-family="Noto Sans Devanagari, sans-serif" font-size="11.2" font-weight="600" fill="#103b7e">आवरण → कैप्सिड (प्रोटीन)</text>
+
+          <path d="M88,58 Q120,66 142,66" fill="none" stroke="#103b7e" stroke-width="1.2"/>
+          <text x="147" y="70" font-family="Noto Sans Devanagari, sans-serif" font-size="11.2" font-weight="600" fill="#103b7e">न्यूक्लिक अम्ल → DNA या RNA</text>
+          <text x="147" y="88" font-family="Noto Sans Devanagari, sans-serif" font-size="10.2" fill="#103b7e">(एक विषाणु में दोनों कभी नहीं)</text>
+
+          <!-- Divider -->
+          <line x1="330" y1="12" x2="330" y2="132" stroke="#9ab0cf" stroke-width="1" stroke-dasharray="4,3"/>
+
+          <!-- Right: Connecting Link Flow -->
+          <rect x="348" y="16" width="136" height="40" rx="9" fill="none" stroke="#103b7e" stroke-width="1.4"/>
+          <text x="416" y="33" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="11.5" font-weight="700" fill="#103b7e">निर्जीव (Non-living)</text>
+          <text x="416" y="48" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="9.8" fill="#103b7e">शरीर से बाहर अवस्था</text>
+
+          <path d="M484,36 Q504,31 520,36" fill="none" stroke="#103b7e" stroke-width="1.3"/>
+          <polygon points="517,32 517,40 524,36" fill="#103b7e"/>
+
+          <rect x="524" y="16" width="142" height="40" rx="9" fill="none" stroke="#103b7e" stroke-width="1.4"/>
+          <text x="595" y="33" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="11.5" font-weight="700" fill="#103b7e">पोषिता कोशिका</text>
+          <text x="595" y="48" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="9.8" fill="#103b7e">(Host Cell में प्रवेश)</text>
+
+          <path d="M595,56 Q598,68 595,77" fill="none" stroke="#103b7e" stroke-width="1.3"/>
+          <polygon points="591,74 599,74 595,81" fill="#103b7e"/>
+
+          <rect x="524" y="82" width="142" height="44" rx="9" fill="none" stroke="#103b7e" stroke-width="1.5"/>
+          <text x="595" y="101" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="11.5" font-weight="700" fill="#103b7e">सजीव जैसे लक्षण</text>
+          <text x="595" y="117" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="9.8" fill="#103b7e">(DNA / RNA के कारण)</text>
+
+          <!-- Connecting link brace/arrow -->
+          <path d="M416,56 Q416,104 518,104" fill="none" stroke="#103b7e" stroke-width="1.2" stroke-dasharray="4,2"/>
+          <rect x="348" y="84" width="152" height="38" rx="14" fill="none" stroke="#103b7e" stroke-width="1.4"/>
+          <text x="424" y="101" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="11" font-weight="700" fill="#103b7e">योजक कड़ी</text>
+          <text x="424" y="115" text-anchor="middle" font-family="Noto Sans Devanagari, sans-serif" font-size="9.5" fill="#103b7e">(Connecting Link)</text>
+        </svg>
+      </div>
+
+      <div class="topic-heading">21. विषाणु का आनुवंशिक पदार्थ एवं दोहरा व्यवहार (NDA परीक्षा प्रश्न)</div>
+      <p class="note-line"><strong>अति महत्वपूर्ण कथन (NDA PYQ):</strong> किसी भी एक विषाणु में <strong>DNA एवं RNA दोनों एक साथ कभी नहीं पाए जाते</strong>। उसमें या तो केवल <strong>DNA</strong> होगा (DNA वायरस) या केवल <strong>RNA</strong> होगा (RNA वायरस); उदाहरण: <strong>कोरोना वायरस (COVID-19)</strong> एवं <strong>HIV-AIDS</strong> दोनों <span class="pen-under">RNA वायरस</span> हैं।</p>
+      <p class="note-line">जब तक विषाणु किसी सजीव शरीर से बाहर हवा या सतह पर रहता है, वह पूर्णतः <strong>निर्जीव (Non-living)</strong> होता है; किंतु जैसे ही वह किसी <strong>पोषिता कोशिका (Host Cell — कोई भी सजीव शरीर जैसे मानव, पक्षी, जंतु या पौधा)</strong> में प्रवेश करता है, वह सजीवों जैसे लक्षण दर्शाने लगता है।</p>
+      <p class="note-line">ध्यान रखें कि पोषिता कोशिका में प्रवेश करने के बाद भी विषाणु के भीतर कोशिका (Cell) उत्पन्न नहीं हो जाती; उसमें सजीवों जैसा व्यवहार एवं संक्रमण फैलाने की क्षमता केवल उसके <strong>DNA या RNA</strong> (आनुवंशिक पदार्थ) की सहायता से ही सक्रिय होती है।</p>
+
+      <div class="topic-heading">22. योजक कड़ी (Connecting Link) एवं प्रमुख रोग उदाहरण</div>
+      <p class="note-line">चूंकि विषाणु में बाहर रहने पर <strong>निर्जीव</strong> तथा पोषिता कोशिका के भीतर जाने पर <strong>सजीव</strong> — दोनों के लक्षण विद्यमान होते हैं, इसलिए जीव विज्ञान में विषाणु को <span class="pen-oval">सजीव एवं निर्जीव के बीच की योजक कड़ी (Connecting Link)</span> कहा जाता है।</p>
+      <p class="note-line">विषाणु मानवों में <strong>COVID-19</strong>, पक्षियों में <strong>बर्ड फ्लू (कक्षा संदर्भ: महाराष्ट्र में संक्रमण)</strong> तथा पौधों में <strong>टोबैको मोज़ेक रोग (TMV)</strong> फैलाते हैं <em>(परीक्षा-सावधानी: कक्षा में उल्लेखित 'सिट्रस कैंकर' वास्तव में जीवाणु-जनित पादप रोग है, विषाणु-जनित नहीं)</em>।</p>
+
+      <div class="topic-heading">23. जीवाणु (Bacteria) बनाम विषाणु (Virus) — परीक्षा तुलनात्मक सारणी</div>
+      <table class="pen-table">
+        <thead>
+          <tr>
+            <th style="width:24%;">तुलना का बिंदु</th>
+            <th style="width:38%;">जीवाणु (Bacteria)</th>
+            <th style="width:38%;">विषाणु (Virus)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>कोशिका उपस्थिति</strong></td>
+            <td>कोशिकीय (कोशिका उपस्थित)</td>
+            <td>अकोशिकीय (Acellular — कोशिका नहीं)</td>
+          </tr>
+          <tr>
+            <td><strong>सजीव स्थिति</strong></td>
+            <td>पूर्णतः सजीव (Living)</td>
+            <td>योजक कड़ी (बाहर निर्जीव, होस्ट में सजीव जैसा)</td>
+          </tr>
+          <tr>
+            <td><strong>बाहरी आवरण / रचना</strong></td>
+            <td>कोशिकीय संरचना उपस्थित</td>
+            <td>कैप्सिड (Capsid) — प्रोटीन से बना आवरण</td>
+          </tr>
+          <tr>
+            <td><strong>आनुवंशिक पदार्थ</strong></td>
+            <td>सजीव कोशिका अनुरूप उपस्थित</td>
+            <td>न्यूक्लिक अम्ल: केवल DNA या केवल RNA</td>
+          </tr>
+          <tr>
+            <td><strong>दृश्यता एवं शाखा</strong></td>
+            <td>इलेक्ट्रॉन सूक्ष्मदर्शी; माइक्रोबायोलॉजी (खोज: ल्यूवेनहॉक)</td>
+            <td>इलेक्ट्रॉन सूक्ष्मदर्शी; माइक्रोबायोलॉजी में अध्ययन</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="page-num">पृष्ठ 6</div>
+  </div>
+</div>
+
+<!-- ==================== पृष्ठ 7 ==================== -->
+<div class="a4-page">
+  <div class="copy-sheet">
+    <div class="page-content">
+      <div class="topic-heading" style="margin-top: 2px;">24. कक्षा में हल किए गए पिछले वर्षों के महत्वपूर्ण प्रश्न (PYQ सेट 01–06)</div>
+
+      <p class="note-line"><strong>Q01. जीव विज्ञान के जनक कौन हैं? (Who is the father of biology?)</strong> — (A) Aristotle &nbsp;(B) Lamarck &nbsp;(C) Darwin &nbsp;(D) Purkinje</p>
+      <p class="sub-line">उत्तर: <span class="pen-oval">(A) Aristotle (अरस्तु)</span> — इन्होंने जंतुओं पर विस्तृत अध्ययन किया; ये जीव विज्ञान एवं जंतु विज्ञान दोनों के जनक हैं।</p>
+
+      <p class="note-line"><strong>Q02. वनस्पति विज्ञान के जनक कौन हैं? (Who is the father of botany?)</strong> — (A) Aristotle &nbsp;(B) Darwin &nbsp;(C) Theophrastus &nbsp;(D) Linnaeus</p>
+      <p class="sub-line">उत्तर: <span class="pen-oval">(C) Theophrastus (थियोफ्रेस्टस)</span> — 500–550+ पौधों पर शोध कर <em>Historia Plantarum</em> लिखी (स्लाइड पर मुद्रण त्रुटि: 'थायरोफ्रेस्टस')।</p>
+
+      <p class="note-line"><strong>Q03. "हिस्टोरिया एनीमेलियम" पुस्तक निम्न लिखित है: ("Historia animalium" book is written by:)</strong> — (A) Aristotle &nbsp;(B) Edward Jenner &nbsp;(C) Hippocrates &nbsp;(D) Theophrastus</p>
+      <p class="sub-line">उत्तर: <span class="pen-oval">(A) Aristotle (अरस्तु)</span> — इस पुस्तक में 550 से अधिक जानवरों के शारीरिक व जैविक लक्षणों का वर्णन किया गया है।</p>
+
+      <p class="note-line"><strong>Q04. बैक्टीरिया की खोज किसने की? (Who discovered bacteria?)</strong> — (A) Antonie van Leeuwenhoek &nbsp;(B) Robert Brown &nbsp;(C) Robert Hooke &nbsp;(D) Robert Koch</p>
+      <p class="sub-line">उत्तर: <span class="pen-oval">(A) Antonie van Leeuwenhoek</span> — इन्हें जीवाणु का खोजकर्ता तथा सूक्ष्म जीव विज्ञान (Microbiology) का जनक कहा जाता है।</p>
+
+      <p class="note-line"><strong>Q05. आनुवंशिकता और भिन्नता के अंतर को कहा जाता है: (Study of heredity and variation is called:)</strong> — (A) Histology &nbsp;(B) Cytology &nbsp;(C) Genetics &nbsp;(D) Evolution</p>
+      <p class="sub-line">उत्तर: <span class="pen-oval">(C) Genetics (आनुवंशिकी)</span> — कक्षा में पूछा अतिरिक्त प्रश्न: इस शाखा के जनक <strong>ग्रेगर जॉन मेंडल</strong> (मटर के पौधे पर प्रयोग) हैं।</p>
+
+      <p class="note-line"><strong>Q06. विशिष्ट कार्य करने वाली समान कोशिकाओं के समूह का नाम क्या है? (Group of similar cells performing a specific function:)</strong> — (A) Tissue &nbsp;(B) Organ &nbsp;(C) Organ system &nbsp;(D) Cellular organization</p>
+      <p class="sub-line">उत्तर: <span class="pen-oval">(A) Tissue (ऊतक)</span> — समान संरचना व कार्य वाली कोशिकाओं की परत ऊतक कहलाती है (BPSC परीक्षा में भी पूछा गया प्रश्न)।</p>
+
+      <div class="topic-heading">25. कक्षा के मौखिक त्वरित पुनरावृत्ति तथ्य (Rapid-Fire One-Liners)</div>
+      <p class="note-line"><strong>प्रथम कोशिका व प्रकृति:</strong> जंतु/मानव शरीर की सबसे पहली कोशिका <span class="pen-under">युग्मनज (Zygote)</span> कहलाती है, जो प्रकृति से एककोशिकीय (Unicellular) होती है और इसी के विभाजन से ऊतक, अंग, अंग तंत्र व बहुकोशिकीय शरीर बनता है।</p>
+      <p class="note-line"><strong>विषाणु के चार पक्के प्रश्न:</strong> (i) बाहरी आवरण = <strong>कैप्सिड (प्रोटीन)</strong>; (ii) आनुवंशिक पदार्थ = <strong>केवल DNA या RNA</strong> (दोनों कभी नहीं); (iii) पोषिता कोशिका के बाहर = निर्जीव, भीतर = सजीव जैसा व्यवहार; (iv) योजक कड़ी = <strong>विषाणु (Virus)</strong>।</p>
+      <p class="note-line"><strong>प्रमुख अतिरिक्त तथ्य:</strong> आधुनिक सूक्ष्म जीव विज्ञान के जनक = <strong>लुई पाश्चर</strong>; आनुवंशिक रोग का ग्रुप D उदाहरण = <strong>वर्णांधता (Color Blindness)</strong>; सजीव का NCERT मुख्य आधार = <strong>कोशिकीय संगठन (Cellular Organization)</strong>।</p>
+
+      <div class="topic-heading">26. परीक्षा में होने वाली सामान्य गलतियाँ एवं सावधानियाँ</div>
+      <p class="note-line">प्रश्न हल करते समय <strong>जीव विज्ञान</strong> की उत्पत्ति मानक रूप से <strong>यूनानी (Greek)</strong> मानें; <strong>सिट्रस कैंकर</strong> को जीवाणु-जनित रोग (विषाणु-जनित नहीं) के रूप में याद रखें; तथा <strong>TMV (टोबैको मोज़ेक)</strong> को विषाणु-जनित पादप रोग मानें।</p>
+      <p class="note-line">Q04 के विकल्पों में भ्रम न रखें — <strong>ल्यूवेनहॉक</strong> ने जीवाणु खोजा, जबकि रॉबर्ट हुक, रॉबर्ट ब्राउन व रॉबर्ट कोच के अलग योगदान आगामी अध्यायों (कोशिका एवं रोग) में पढ़ाए जाएँगे; <strong>Histology</strong> (ऊतक) व <strong>Cytology</strong> (कोशिका) को Genetics से अलग याद रखें।</p>
+
+      <div class="topic-heading">27. अगली कक्षा की रूपरेखा (Next Class Preview)</div>
+      <p class="note-line">आगामी कक्षा में <strong>सजीवों के शेष लक्षण</strong> (पोषण, गति, उत्सर्जन, श्वसन, उद्दीपन के प्रति अनुक्रिया, वृद्धि एवं प्रजनन) विस्तार से पूरे किए जाएँगे और मूलभूत शब्दावली पूर्ण होने के पश्चात् <strong>अध्याय 01</strong> का औपचारिक प्रारंभ होगा।</p>
+    </div>
+    <div class="page-num">पृष्ठ 7</div>
+  </div>
+</div>
+  </div>
+</body>
+</html>
