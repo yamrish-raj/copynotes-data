@@ -6,8 +6,17 @@
       "id": "biology",
       "name": "Biology",
       "color": "#15803d",
-      "tags": ["Introduction"],
+      "tags": [
+        "Introduction"
+      ],
       "createdAt": 1798821900000
+    },
+    {
+      "id": "teaching-aptitude",
+      "name": "teaching aptitude",
+      "color": "#0f766e",
+      "tags": [],
+      "createdAt": 1798893251698
     }
   ],
   "lectures": [
@@ -19,6 +28,14 @@
       "url": "notes/biology/lec-01.html",
       "updatedAt": 1798821900000,
       "createdAt": 1798821900000
+    },
+    {
+      "id": "teaching-aptitude-lecture-1",
+      "subjectId": "teaching-aptitude",
+      "title": "Lecture 1",
+      "tag": "",
+      "url": "notes/teaching-aptitude/lecture-1",
+      "updatedAt": 1798893691467
     }
   ]
 }
