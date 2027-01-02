@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecture 1</title>
+<style>
+
+    * {
+      box-sizing: border-box;
+      font-style: normal !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+      color: #103b7e;
+      font-family: 'Noto Sans Devanagari', system-ui, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .notebook-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: #f3f5f8;
+      gap: 16px;
+      padding: 16px 0;
+    }
+
+    /* सादा सफेद A4 कॉपी पेज */
+    .a4-page {
+      width: 210mm;
+      min-height: 297mm;
+      padding: 9mm 5mm 8mm 8mm;
+      background-color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .copy-sheet {
+      min-height: 280mm;
+      border-left: 1.2px solid #dfb7bd;
+      padding-left: 4.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .page-content {
+      flex: 1;
+    }
+
+    .page-num {
+      text-align: right;
+      font-size: 11.5px;
+      color: #7c94b8;
+      padding-top: 4px;
+    }
+
+    /* मुख्य शीर्षक (केवल पेज 1 पर) */
+    .copy-header {
+      padding-bottom: 5px;
+      margin-bottom: 10px;
+      border-bottom: 1.2px solid #9ab0cf;
+    }
+
+    .copy-header h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #103b7e;
+    }
+
+    /* अनुभाग शीर्षक */
+    .topic-heading {
+      margin: 12px 0 6px 0;
+      font-size: 17.2px;
+      font-weight: 700;
+      color: #103b7e;
+      display: inline-block;
+      border-bottom: 1.4px solid #103b7e;
+    }
+
+    /* कॉपी बुलेट्स (→ और ↳) */
+    .note-line {
+      margin: 0 0 6px 0;
+      padding-left: 22px;
+      position: relative;
+      text-align: left;
+    }
+
+    .note-line::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-weight: 600;
+      color: #103b7e;
+    }
+
+    .sub-line {
+      margin: 0 0 6px 0;
+      padding-left: 42px;
+      position: relative;
+      text-align: left;
+    }
+
+    .sub-line::before {
+      content: "↳";
+      position: absolute;
+      left: 22px;
+      top: 0;
+      font-weight: 600;
+      color: #103b7e;
+    }
+
+    strong {
+      font-weight: 600;
+      color: #0b2d63;
+    }
+
+    /* पेन-ओवल व पेन-अंडरलाइन */
+    .pen-oval {
+      display: inline;
+      padding: 0 7px;
+      border: 1.2px solid #103b7e;
+      border-radius: 14px;
+      font-weight: 600;
+    }
+
+    .pen-under {
+      border-bottom: 1.2px solid #103b7e;
+      font-weight: 600;
+    }
+
+    /* हाथ से बनी सादी तालिका */
+    .pen-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0;
+      font-size: 14.3px;
+      line-height: 1.45;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .pen-table th, .pen-table td {
+      border: 1.1px solid #8ea6cb;
+      padding: 5px 7px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .pen-table th {
+      font-weight: 700;
+      color: #0b2d63;
+      border-bottom: 1.5px solid #103b7e;
+    }
+
+    /* कम इंक वाला वेक्टर फ्लोचार्ट */
+    .sketch-wrap {
+      margin: 9px 0 6px 0;
+      text-align: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    @media screen and (max-width: 820px) {
+      .notebook-wrap {
+        background-color: #ffffff;
+        padding: 0;
+        gap: 0;
+      }
+      .a4-page {
+        width: 100%;
+        min-height: auto;
+        padding: 14px 12px 18px 14px;
+        box-shadow: none;
+        border-bottom: 1px dashed #cbd6e6;
+      }
+      .copy-sheet {
+        min-height: auto;
+        padding-left: 10px;
+      }
+    }
+
+    @media print {
+      html, body {
+        background-color: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .notebook-wrap {
+        display: block;
+        background-color: #ffffff !important;
+        padding: 0 !important;
+        gap: 0 !important;
+      }
+
+      .a4-page {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0 !important;
+        box-shadow: none !important;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .a4-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+  
+</style>
+</head>
+<body>
+<div class="notebook-wrap">
+<div class="a4-page">
+      <div class="copy-sheet">
+        <div class="page-content">
+
+          <div class="copy-header">
+            <h1># अध्याय 1: आदर्श शिक्षक एवं बाल-केंद्रित कक्षा</h1>
+          </div>
+
+          <div class="topic-heading" style="margin-top: 2px;">1. कक्षा में शिक्षक की असली भूमिका (Role of a Teacher)</div>
+
+          <p class="note-line"><strong>आनंददायक सीखना (Joyful Learning):</strong> शिक्षक का काम केवल किताब खोलकर पढ़ाना या सिलेबस तेज़ी से खत्म करना नहीं है। उसका असली उद्देश्य शिक्षण-अधिगम प्रक्रिया को बोझिल होने से बचाकर <span class="pen-oval">रुचिकर व आनंददायक</span> बनाना है ताकि बच्चे बिना डर, जिज्ञासा (Curiosity) से सीखें।</p>
+
+          <p class="note-line"><strong>जीवंत कक्षा (Active Classroom):</strong> सबसे अच्छी कक्षा वह नहीं होती जहाँ पूर्ण सन्नाटा हो और बच्चे चुपचाप सुनते रहें। आदर्श कक्षा वह है जहाँ छात्र बिना डरे सवाल पूछते हैं और सीखने की प्रक्रिया में लगातार सक्रिय रहते हैं।</p>
+
+          <p class="note-line"><strong>लोकतांत्रिक नेता (Democratic Leader):</strong> कक्षा में शिक्षक की भूमिका किसी तानाशाह (Dictator) या केवल आदेश देने वाले निर्देशक (Director) की नहीं, बल्कि एक <span class="pen-oval">लोकतांत्रिक नेता</span> की होती है—जो सबकी सुनता है और सबको साथ लेकर चलता है।</p>
+
+          <p class="note-line"><strong>शिक्षण का उद्देश्य (Aim of Teaching):</strong> इसका अर्थ केवल जानकारी दे देना नहीं है; इसमें तीन मुख्य बातें शामिल हैं — (1) छात्रों को ज्ञान प्रदान करना (Provide knowledge), (2) सीखने के लिए प्रोत्साहित करना (Encourage), तथा (3) छात्रों को प्रेरित करना (Motivate)।</p>
+
+          <div class="topic-heading">2. शिक्षक के मुख्य कार्य (Core Functions of a Teacher)</div>
+
+          <p class="note-line"><strong>शिक्षण कार्य व्यवस्थित करना (Organizing Teaching):</strong> केवल कक्षा में व्याख्यान देना (Delivering lecture), बच्चों की देखभाल करना या सिर्फ़ मूल्यांकन लेने से पहले शिक्षक का सबसे बुनियादी कार्य <span class="pen-under">पढ़ाई व शिक्षण कार्य को सही ढंग से व्यवस्थित करना</span> है।</p>
+
+          <p class="note-line"><strong>मुख्य त्रयी (3-Point Core Duty):</strong> एक प्रभावी शिक्षक के लिए ये तीनों कार्य समान रूप से अनिवार्य माने जाते हैं — (1) अपने छात्रों को समझना (Understand students), (2) अपने विषय पर पकड़/दक्षता बनाना (Subject mastery), और (3) शिक्षण कौशल अर्जित व विकसित करना (Teaching skills)।</p>
+
+          <p class="note-line"><strong>खुला संवाद (Effective Communication):</strong> एक अच्छा शिक्षक बच्चों को रटाने (Rote learning) या केवल किताब पढ़कर सुनाने के बजाय छात्रों के साथ सीधा, सहज और <span class="pen-under">खुला संवाद</span> स्थापित करता है ताकि झिझक दूर हो सके।</p>
+
+          <p class="note-line"><strong>नियमित गृहकार्य जाँच (Regular Homework Checking):</strong> गृहकार्य की जाँच न तो छोड़नी चाहिए और न ही सिर्फ़ सप्ताह में एक बार या अभिभावक के कहने पर करनी चाहिए। यह सदैव <strong>नियमित रूप से (Regular)</strong> होनी चाहिए ताकि समय पर सुधार का फ़ीडबैक मिले।</p>
+
+          <div class="topic-heading">3. समावेशी शिक्षण और लचीलापन (Inclusive Teaching &amp; Flexibility)</div>
+
+          <p class="note-line"><strong>सभी स्तर के बच्चों को साथ पढ़ाना:</strong> कक्षा में तीन प्रकार के सीखने वाले बच्चे साथ होते हैं — तेज़ गति से (Fast), मध्यम गति से (Mediocre) और धीमी गति से (Slow learners)। एक अच्छा शिक्षक किसी एक वर्ग पर ध्यान न देकर <span class="pen-oval">तीनों को एक साथ</span> पढ़ाता है।</p>
+
+          <p class="note-line"><strong>शिक्षण विधि में लचीलापन (Flexibility):</strong> चूँकि हर बच्चे की सीखने की गति अलग है, इसलिए सब पर एक ही कठोर तरीका थोपने के बजाय शिक्षक को अपनी विधि सरल, स्पष्ट व लचीली बनानी पड़ती है ताकि जटिल अवधारणाएँ (Complex concepts) हर बच्चे तक पहुँच सकें।</p>
+
+          <div class="sketch-wrap">
+            <svg viewBox="0 0 680 116" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Noto Sans Devanagari', system-ui, sans-serif;">
+              <defs>
+                <marker id="pen-arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#103b7e"></path>
+                </marker>
+              </defs>
+
+              <path d="M 14 7 Q 114 4 214 7 Q 216 27 214 47 Q 114 50 14 47 Q 12 27 14 7 Z" fill="none" stroke="#103b7e" stroke-width="1.3"></path>
+              <text x="114" y="25" text-anchor="middle" fill="#103b7e" font-size="13.5" font-weight="600">1. छात्रों को समझना</text>
+              <text x="114" y="41" text-anchor="middle" fill="#103b7e" font-size="11">(Understand Students)</text>
+
+              <text x="227" y="33" text-anchor="middle" fill="#103b7e" font-size="16" font-weight="700">+</text>
+
+              <path d="M 240 7 Q 340 4 440 7 Q 442 27 440 47 Q 340 50 240 47 Q 238 27 240 7 Z" fill="none" stroke="#103b7e" stroke-width="1.3"></path>
+              <text x="340" y="25" text-anchor="middle" fill="#103b7e" font-size="13.5" font-weight="600">2. विषय पर पकड़</text>
+              <text x="340" y="41" text-anchor="middle" fill="#103b7e" font-size="11">(Subject Mastery)</text>
+
+              <text x="453" y="33" text-anchor="middle" fill="#103b7e" font-size="16" font-weight="700">+</text>
+
+              <path d="M 466 7 Q 566 4 666 7 Q 668 27 666 47 Q 566 50 466 47 Q 464 27 466 7 Z" fill="none" stroke="#103b7e" stroke-width="1.3"></path>
+              <text x="566" y="25" text-anchor="middle" fill="#103b7e" font-size="13.5" font-weight="600">3. शिक्षण कौशल</text>
+              <text x="566" y="41" text-anchor="middle" fill="#103b7e" font-size="11">(Teaching Skills)</text>
+
+              <path d="M 340 49 Q 341 59 340 67" fill="none" stroke="#103b7e" stroke-width="1.3" marker-end="url(#pen-arr1)"></path>
+
+              <path d="M 75 72 Q 340 69 605 72 Q 607 91 605 110 Q 340 113 75 110 Q 73 91 75 72 Z" fill="none" stroke="#103b7e" stroke-width="1.4"></path>
+              <text x="340" y="96" text-anchor="middle" fill="#103b7e" font-size="13.8" font-weight="600">आदर्श शिक्षक की मुख्य त्रयी ➔ आनंददायक, सक्रिय एवं समावेशी शिक्षण</text>
+            </svg>
+          </div>
+
+          <p class="sub-line"><strong>समावेशी नियम:</strong> शिक्षक को किसी एक वर्ग के पीछे भागने के बजाय धीमे व तेज़ दोनों छात्रों की ज़रूरतों में संतुलन बनाना चाहिए।</p>
+
+        </div>
+        <div class="page-num">पृष्ठ 1</div>
+      </div>
+    </div>
+
+<div class="a4-page">
+      <div class="copy-sheet">
+        <div class="page-content">
+
+          <div class="topic-heading" style="margin-top: 2px;">4. शिक्षण की प्रभावशीलता और आधुनिक गुण (Effectiveness &amp; Innovation)</div>
+
+          <p class="note-line"><strong>विषय की समझ (Subject Understanding):</strong> शिक्षण कितना प्रभावी (Effective) होगा, यह शिक्षक के व्यक्तित्व (Personality), सुंदर लिखावट (Handwriting) या केवल कागज़ी डिग्री/योग्यता से पहले <span class="pen-oval">विषय पर उसकी गहरी समझ</span> पर निर्भर करता है।</p>
+
+          <p class="note-line"><strong>प्रभावी उपस्थिति (Effective Presence):</strong> कक्षा में शिक्षक की मज़बूत उपस्थिति आक्रामक बयानों (Aggressive statements), तानाशाही (Authoritarian behaviour) या सहपाठियों के आदेश से नहीं, बल्कि <span class="pen-under">उचित व आत्मविश्वास भरी शारीरिक मुद्रा (Posture)</span> से बनती है।</p>
+
+          <p class="note-line"><strong>बच्चों की गलतियों का अर्थ (Children's Errors):</strong> बच्चे की गलती को लापरवाही, अयोग्यता या महत्वहीन नहीं माना जाता। गलतियाँ सीखने का स्वाभाविक हिस्सा हैं और <strong>बच्चों की सोच की झलक (Insight into thinking)</strong> देती हैं—डांटने के बजाय समझना चाहिए कि बच्चा कहाँ अटक रहा है।</p>
+
+          <p class="note-line"><strong>सशक्त विद्यालय और नवाचार (Empowering School):</strong> एक सशक्त विद्यालय अपने शिक्षकों में केवल रटने/स्मरण शक्ति (Memory) या कठोर अनुशासन के बजाय <strong>प्रयोग करने की प्रवृत्ति (Tendency to experiment)</strong> को बढ़ावा देता है। अच्छे शिक्षक में शोध अभिक्षमता (Research aptitude) को प्राथमिकता दी जाती है।</p>
+
+          <div class="topic-heading">5. आदर्श शिक्षक के 3 मूल गुण (Core Qualities of an Ideal Teacher)</div>
+
+          <p class="note-line"><strong>सहानुभूति (Empathy):</strong> केवल दया दिखाना नहीं, बल्कि <span class="pen-oval">खुद को छात्र की जगह रखकर</span> उसकी स्थिति समझना। यदि होनहार बच्चा अचानक पिछड़ने या चुप रहने लगे, तो उसे लापरवाह कहकर डांटने के बजाय निजी रूप से बात करके कारण (जैसे पारिवारिक तनाव या कॉन्सेप्ट न समझ आना) ढूँढना सहानुभूति है।</p>
+
+          <p class="note-line"><strong>निष्पक्षता व तटस्थता (Impartiality / Neutrality):</strong> कक्षा में विविध पृष्ठभूमि, जाति, धर्म व क्षमता के बच्चे होते हैं। शिक्षक को तटस्थ (Neutral) होना चाहिए—न किसी प्रिय छात्र का पक्ष लेना (Favoritism), न भेदभाव (Discrimination), न पूर्वाग्रह (Bias) और न ही एक बच्चे की दूसरे से तुलना करना।</p>
+
+          <p class="note-line"><strong>धैर्य और प्रेम (Patience &amp; Love):</strong> सीखते समय बच्चे गलतियाँ करते हैं और एक ही सवाल बार-बार पूछते हैं। चिड़चिड़ाने पर बच्चे डरकर पूछना बंद कर देते हैं। विशेषकर <strong>प्राथमिक स्तर (Primary Level)</strong> पर उच्च डिग्री या कठोर अनुशासन से ज़्यादा शिक्षक का <span class="pen-under">धैर्य और प्रेम</span> मायने रखता है।</p>
+
+          <div class="topic-heading">6. छात्रों के प्रति दृष्टिकोण, नैतिकता एवं डॉक्टर-जज ट्रिक</div>
+
+          <p class="note-line"><strong>छात्रों के प्रति दृष्टिकोण (Teacher's Attitude):</strong> छात्रों के प्रति एक शिक्षक के सकारात्मक व्यवहार में ये तीनों भाव अनिवार्य माने जाते हैं — (1) <strong>ज़िम्मेदारी का भाव</strong> (Responsibility), (2) <strong>संवेदनशीलता की भावना</strong> (Sensitivity), और (3) <strong>सकारात्मकता की भावना</strong> (Positivity)।</p>
+
+          <p class="note-line"><strong>व्यावसायिक नैतिकता (Professional Ethics):</strong> सभी छात्रों के प्रति <span class="pen-under">निष्पक्षता और सम्मान (Fairness and respect)</span> ही सही नैतिकता है। कक्षा में किसी भी प्रकार का भेदभाव (Discrimination), पक्षपात (Favoritism) और पूर्वाग्रह (Bias) व्यावसायिक नैतिकता के विरुद्ध है।</p>
+
+          <p class="sub-line"><strong>याद रखने की ट्रिक (डॉक्टर बनाम जज):</strong> एक आदर्श शिक्षक खुद को सज़ा सुनाने वाला <strong>जज</strong> नहीं, बल्कि एक <strong>डॉक्टर</strong> समझता है—जो पहले छात्र की समस्या/गलती की असली जड़ पहचानता है और फिर शांत, निष्पक्ष व संवेदनशील तरीके से उसका इलाज करता है।</p>
+
+          <div class="topic-heading">7. बाल-केंद्रित एवं लोकतांत्रिक कक्षा (Child-Centered Classroom)</div>
+
+          <p class="note-line"><strong>बाल-केंद्रित शिक्षा एवं लक्ष्य:</strong> आज शिक्षक-केंद्रित, पाठ्यक्रम-केंद्रित या अभिभावक-केंद्रित शिक्षा के बजाय <span class="pen-oval">बाल-केंद्रित (Child-centered)</span> शिक्षा को बढ़ावा दिया जाता है। यहाँ केंद्र में बच्चा है और पाठ का मुख्य लक्ष्य बच्चों का <strong>संपूर्ण विकास (Complete development)</strong> करना होता है।</p>
+
+          <p class="note-line"><strong>लोकतांत्रिक व शिक्षार्थी-केंद्रित कक्षा:</strong> इनका मुख्य आधार <strong>छात्रों की सक्रिय भागीदारी (Student participation)</strong> है। ये कक्षाएँ शिक्षक के वर्चस्व (Dominance), अत्यधिक नियंत्रण, कठोर अनुशासन, निष्क्रिय अधिगम (Passive learning) और रटने (Memorization) को रोकती हैं।</p>
+
+          <p class="note-line"><strong>असफलता का सुनहरा नियम (The Failure Rule):</strong> जब प्रश्न आए कि "बच्चा असफल होता है, तो इसका क्या अर्थ है?"—तो दोष कभी बच्चे की अक्षमता, याद न करने या ट्यूशन की कमी पर नहीं जाता। इसका मानक अर्थ है: <span class="pen-under">व्यवस्था फेल हो गई है (The system has failed)</span>।</p>
+
+          <p class="sub-line"><strong>1-लाइन ट्रिक:</strong> केंद्र में बच्चा है—सही उत्तर में सक्रिय भागीदारी चुनें, और बच्चा फेल दिखे तो सीधे सिस्टम फेल चुनें।</p>
+
+        </div>
+        <div class="page-num">पृष्ठ 2</div>
+      </div>
+    </div>
+
+<div class="a4-page">
+      <div class="copy-sheet">
+        <div class="page-content">
+
+          <div class="topic-heading" style="margin-top: 2px;">8. परीक्षा के भ्रम-निवारण और प्राथमिकता नियम (Common Exam Traps)</div>
+
+          <p class="note-line">परीक्षा में जब दो विकल्प अच्छे लगें, तो मानक उत्तर कुंजियों (Standard Answer Keys) की प्राथमिकता इस प्रकार रहती है:</p>
+
+          <table class="pen-table">
+            <thead>
+              <tr>
+                <th style="width: 24%;">जब प्रश्न में तुलना हो...</th>
+                <th style="width: 26%;">प्रायः सही प्राथमिकता</th>
+                <th style="width: 22%;">कमज़ोर / ग़लत विकल्प</th>
+                <th style="width: 28%;">परीक्षा नोट / वैकल्पिक तथ्य</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>शिक्षण की प्रभावशीलता</strong></td>
+                <td><strong>विषय की समझ</strong> (Subject understanding)</td>
+                <td>व्यक्तित्व, लिखावट, डिग्री</td>
+                <td>बिना विषय-समझ के बाक़ी गुण अधूरे हैं।</td>
+              </tr>
+              <tr>
+                <td><strong>शिक्षक का मुख्य कार्य</strong></td>
+                <td><strong>शिक्षण कार्य व्यवस्थित करना</strong> (Organize work)</td>
+                <td>केवल व्याख्यान देना / देखभाल करना</td>
+                <td>सुव्यवस्थित योजना बाक़ी सबसे पहले आती है।</td>
+              </tr>
+              <tr>
+                <td><strong>शिक्षक हेतु सबसे ज़रूरी</strong></td>
+                <td><strong>शिक्षण कौशल में दक्षता</strong> (Teaching skills)</td>
+                <td>अच्छा स्वास्थ्य / केवल विषय ज्ञान</td>
+                <td>कुछ गाइडों में छात्रों से तालमेल (Rapport) भी मिलता है।</td>
+              </tr>
+              <tr>
+                <td><strong>सबसे पसंदीदा शिक्षक</strong></td>
+                <td><strong>शोध अभिक्षमता</strong> (Research aptitude)</td>
+                <td>मनोरंजन करने वाला / केवल समय-पाबंद</td>
+                <td>मानक उत्तर B है; कहीं स्नेही व आदर्शवादी भी मिलता है।</td>
+              </tr>
+              <tr>
+                <td><strong>सशक्त विद्यालय का गुण</strong></td>
+                <td><strong>प्रयोग करने की प्रवृत्ति</strong> (Tendency to experiment)</td>
+                <td>स्मरण शक्ति / कठोर अनुशासन</td>
+                <td>कुछ पुरानी कुंजियों में प्रतिस्पर्धात्मक अभिक्षमता मिलता है।</td>
+              </tr>
+              <tr>
+                <td><strong>कक्षा में प्रभावी उपस्थिति</strong></td>
+                <td><strong>उचित शारीरिक मुद्रा</strong> (Well-established posture)</td>
+                <td>आक्रामक बयान / तानाशाही</td>
+                <td>शांत आत्मविश्वास कक्षा में सबसे प्रभावी होता है।</td>
+              </tr>
+              <tr>
+                <td><strong>बच्चों की गलतियाँ</strong></td>
+                <td><strong>सीखने का हिस्सा व सोच की झलक</strong></td>
+                <td>लापरवाही / अयोग्यता / महत्वहीन</td>
+                <td>गलती डांटने का नहीं, समझने का संकेत है।</td>
+              </tr>
+              <tr>
+                <td><strong>बच्चे की असफलता</strong></td>
+                <td><strong>व्यवस्था की विफलता</strong> (System has failed)</td>
+                <td>बच्चा कमज़ोर / ट्यूशन की कमी</td>
+                <td>दोष हमेशा प्रणाली या पढ़ाने के तरीके का होता है।</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="topic-heading">9. ऑप्शन-एलिमिनेशन शॉर्टकट (Option-Elimination Cheat Sheet)</div>
+
+          <p class="note-line"><strong>सकारात्मक संकेत (प्रायः सही विकल्प):</strong> छात्रों की भागीदारी (Student participation), खुला संवाद, जिज्ञासा (Curiosity), धैर्य व प्रेम, निष्पक्षता व सम्मान, संवेदनशीलता, <span class="pen-oval">संपूर्ण विकास</span>, लचीलापन (Flexibility), प्रयोग की प्रवृत्ति और नियमित फ़ीडबैक।</p>
+
+          <p class="note-line"><strong>नकारात्मक संकेत (तुरंत काट दें):</strong> रटना (Rote learning / Memorization), कठोर दंड/अनुशासन, तानाशाही (Dictator / Authoritarian), शिक्षक का वर्चस्व, निष्क्रिय अधिगम (Passive learning), पक्षपात (Favoritism), भेदभाव, पूर्वाग्रह (Prejudice), आक्रामकता व बच्चे को दोषी ठहराना।</p>
+
+          <p class="note-line"><strong>"उपरोक्त सभी (All of the above)" जाँच नियम:</strong> जब विकल्प A, B और C तीनों अलग-अलग सकारात्मक शिक्षक गुण या ज़िम्मेदारियाँ हों, तो किसी एक अच्छे विकल्प पर रुकने के बजाय <span class="pen-under">D (उपरोक्त सभी)</span> को ज़रूर जाँचें—क्योंकि कई प्रश्नों का उत्तर सीधे D होता है।</p>
+
+          <p class="sub-line"><strong>त्वरित परीक्षा नियम:</strong> यदि किसी विकल्प में बच्चे की सक्रियता और शिक्षक की संवेदनशीलता एक साथ दिखें, तो वही विकल्प प्राथमिकता में सबसे ऊपर रहता है।</p>
+
+          <div class="sketch-wrap">
+            <svg viewBox="0 0 680 104" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: 'Noto Sans Devanagari', system-ui, sans-serif;">
+              <defs>
+                <marker id="pen-arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#103b7e"></path>
+                </marker>
+              </defs>
+
+              <path d="M 10 10 Q 106 7 202 10 Q 204 51 202 92 Q 106 95 10 92 Q 8 51 10 10 Z" fill="none" stroke="#103b7e" stroke-width="1.3"></path>
+              <text x="106" y="33" text-anchor="middle" fill="#103b7e" font-size="13.5" font-weight="700">1. केंद्र जाँचें</text>
+              <text x="106" y="55" text-anchor="middle" fill="#103b7e" font-size="12">बच्चा केंद्र में हो और</text>
+              <text x="106" y="75" text-anchor="middle" fill="#103b7e" font-size="12">असफलता = सिस्टम फेल</text>
+
+              <path d="M 206 51 Q 220 49 234 51" fill="none" stroke="#103b7e" stroke-width="1.3" marker-end="url(#pen-arr2)"></path>
+
+              <path d="M 240 10 Q 340 7 440 10 Q 442 51 440 92 Q 340 95 240 92 Q 238 51 240 10 Z" fill="none" stroke="#103b7e" stroke-width="1.3"></path>
+              <text x="340" y="33" text-anchor="middle" fill="#103b7e" font-size="13.5" font-weight="700">2. शब्द छांटें</text>
+              <text x="340" y="55" text-anchor="middle" fill="#103b7e" font-size="12">रटना, दंड, तानाशाही काटें;</text>
+              <text x="340" y="75" text-anchor="middle" fill="#103b7e" font-size="12">भागीदारी व संवाद चुनें</text>
+
+              <path d="M 444 51 Q 458 49 472 51" fill="none" stroke="#103b7e" stroke-width="1.3" marker-end="url(#pen-arr2)"></path>
+
+              <path d="M 478 10 Q 574 7 670 10 Q 672 51 670 92 Q 574 95 478 92 Q 476 51 478 10 Z" fill="none" stroke="#103b7e" stroke-width="1.3"></path>
+              <text x="574" y="33" text-anchor="middle" fill="#103b7e" font-size="13.5" font-weight="700">3. अंतिम चयन</text>
+              <text x="574" y="55" text-anchor="middle" fill="#103b7e" font-size="12">A, B, C तीनों सकारात्मक हों</text>
+              <text x="574" y="75" text-anchor="middle" fill="#103b7e" font-size="12">तो D (उपरोक्त सभी) जाँचें</text>
+            </svg>
+          </div>
+
+        </div>
+        <div class="page-num">पृष्ठ 3</div>
+      </div>
+    </div>
+</div>
+</body>
+</html>
